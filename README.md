@@ -29,7 +29,7 @@ Check out the application: [https://todolists-fawn.vercel.app](https://todolists
 ## 📖 How to Use
 
 ### Getting Started
-1. **Sign Up** - Create your account with email and password
+1. **Sign Up** - Create your account with email and password (Saved in Local Storage)
 2. **Log In** - Access your personal task list
 3. **Add Task** - Type a task and click the "+" button
 4. **Manage Tasks** - Edit, complete, or delete tasks as needed
