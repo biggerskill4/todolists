@@ -77,7 +77,7 @@ Click the pencil icon to modify any task description.
 
 ```
 Before: "Buy milk"
-After: "Buy milk and eggs"
+After: "Buy milk  and eggs"
 ```
 
 ### ✔️ Complete Tasks
