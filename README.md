@@ -23,7 +23,7 @@ A beautiful, modern task management application to organize your daily tasks wit
 
 ## 🎯 Live Demo
 
-Check out the application: [https://todolists-fawn.vercel.app](https://todolists-fawn.vercel.app)
+Check out the application: [https://github.com/biggerskill4/todolists](https://github.com/biggerskill4/todolists)
 
 
 ## 📖 How to Use
