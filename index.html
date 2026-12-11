@@ -30,7 +30,7 @@
                         User Name
                     </div>
                 </div>
-                <a href="#" class="cta_btn logOutBtn">Logout</a>
+                <a href="#" class="cta_btn logOutBtn">Switch Profile</a>
             </div>
         </div>
     </header>
@@ -67,7 +67,29 @@
             </div>
         </div>
     </footer>
-    
+
+    <div class="modal-backdrop" id="editTaskModal" aria-hidden="true" hidden>
+        <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="editTaskTitle">
+            <h2 id="editTaskTitle">Edit task</h2>
+            <form id="editTaskForm">
+                <label for="editTaskInput">Task</label>
+                <input type="text" id="editTaskInput" maxlength="500" required>
+                <div class="modal-actions">
+                    <button type="button" class="modal-cancel">Cancel</button>
+                    <button type="submit" class="cta_btn">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="toast" id="taskToast" role="status" aria-live="polite" aria-atomic="true" hidden>
+        <div class="toast-content">
+            <span class="toast-message"></span>
+            <button type="button" class="toast-undo" hidden>Undo</button>
+            <button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>
+        </div>
+        <div class="toast-progress" aria-hidden="true"><span></span></div>
+    </div>
 
     <script src="./assets/js/script.js"></script>
 </body>

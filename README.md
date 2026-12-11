@@ -1,326 +1,92 @@
-# 📝 To Do List App
+# To Do Lists
 
-A beautiful, modern task management application to organize your daily tasks with ease.
+A responsive, browser-local task manager built with HTML, CSS, and JavaScript.
 
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+## Features
 
----
+- Create and switch between multiple profiles
+- Use a full name and username for each profile
+- Add, edit, complete, and delete tasks
+- Keep task lists separate by profile ID
+- Migrate legacy localStorage tasks and profiles
+- Confirm before deleting profiles or tasks
+- Responsive layout with a custom animated cursor
 
-## ✨ Features
+## How It Works
 
-- ✅ **Add Tasks** - Quickly add new tasks to your list
-- ✏️ **Edit Tasks** - Update task descriptions anytime
-- ✔️ **Mark Complete** - Toggle tasks between pending and completed
-- 🗑️ **Delete Tasks** - Remove tasks you no longer need
-- 🎨 **Beautiful UI** - Modern, clean, and intuitive design
-- 📱 **Responsive Design** - Works perfectly on desktop and mobile
-- ⚡ **Fast & Smooth** - Instant feedback on every action
-- 🔐 **Secure Login** - Keep your tasks private with authentication
+### Profile Data
 
----
+Profiles are stored in localStorage under `profiles` and `users`:
 
-## 🎯 Live Demo
-
-Check out the application: [https://github.com/biggerskill4/todolists](https://github.com/biggerskill4/todolists)
-
-
-## 📖 How to Use
-
-### Getting Started
-1. **Sign Up** - Create your account with email and password (Saved in Local Storage)
-2. **Log In** - Access your personal task list
-3. **Add Task** - Type a task and click the "+" button
-4. **Manage Tasks** - Edit, complete, or delete tasks as needed
-5. **Log Out** - Securely sign out when done
-
-### Task Actions
-- **Click Status Button** - Mark task as pending/completed
-- **Click Edit Button** - Change task description
-- **Click Delete Button** - Remove task permanently
-- **Double Click Task** - Quick edit (if enabled)
-
----
-
-## 🎨 Design Highlights
-
-- **Modern UI** - Clean, minimalist design
-- **Custom Cursor** - Smooth, animated pointer
-- **Color Coded** - Visual feedback for task status
-- **Smooth Animations** - Polished user experience
-- **Accessibility** - Easy to navigate and use
-- **Mobile Friendly** - Perfect on any device
-
----
-
-## 🛠️ Technology Stack
-
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Icons**: Ionicons
-- **Design**: Modern, responsive layout
-- **Backend**: (Your preferred solution)
-
----
-
-## 📋 Features Breakdown
-
-### ✅ Create Tasks
-Simply type your task and press Enter or click the "+" button.
-
-```
-Example: "Buy groceries for dinner"
+```json
+{
+  "id": "generated-profile-id",
+  "name": "Subhan Ahmed",
+  "username": "subhan"
+}
 ```
 
-### ✏️ Edit Tasks
-Click the pencil icon to modify any task description.
+The active profile is stored under `currentUser`.
 
-```
-Before: "Buy milk"
-After: "Buy milk  and eggs"
-```
+### Task Data
 
-### ✔️ Complete Tasks
-Click the status button to mark tasks as done or pending.
+Each profile has an independent key:
 
-```
-Pending ➜ Completed ✓
-Completed ➜ Pending ○
+```text
+toDoLists_<profile-id>
 ```
 
-### 🗑️ Delete Tasks
-Click the trash icon to remove tasks permanently.
+Tasks use this shape:
 
-```
-No confirmation needed - it's gone instantly!
-```
-
----
-
-## 🎯 User Flow
-
-```
-Start
-  ↓
-Sign Up / Log In
-  ↓
-View Task List
-  ↓
-Add New Task
-  ↓
-Manage Tasks (Edit/Complete/Delete)
-  ↓
-Log Out
+```json
+{
+  "id": "generated-task-id",
+  "task": "Example task",
+  "status": "pending",
+  "createdAt": "2026-12-11T00:00:00.000Z"
+}
 ```
 
----
+## Pages
 
-## 🔐 Security & Privacy
+- `index.html` - Task dashboard
+- `login-signup.html` - Create or select a local profile
 
-- 🔒 Secure login system
-- 👤 Personal task lists (only visible to you)
-- 🔑 Password encryption
-- 📊 No data shared with third parties
-- ✨ Your data, your control
+## Technology
 
----
+- HTML5
+- CSS3
+- JavaScript
+- Browser localStorage
+- Ionicons
 
-## 💡 Tips & Tricks
+## Storage and Privacy
 
-- **Quick Add** - Press Enter after typing to add task
-- **Keyboard Friendly** - Use Tab to navigate, Enter to submit
-- **Clear Input** - After adding, input field clears automatically
-- **Status Toggle** - Click status button twice to see state change
-- **Dark Areas** - Click on task text to edit
+This version uses local browser storage only:
 
----
+- Profiles and tasks stay on the current browser and origin
+- Data is not sent to a server
+- Data is not encrypted
+- Clearing site data deletes profiles and tasks
+- Different browsers or devices do not share data
+- There is no authentication or password protection
 
-## 🌐 Browser Support
+## Local Development
 
-- ✅ Chrome (Latest)
-- ✅ Firefox (Latest)
-- ✅ Safari (Latest)
-- ✅ Edge (Latest)
-- ✅ Opera (Latest)
-- ✅ Mobile browsers
+From the project directory:
 
----
+```powershell
+python -m http.server 4173
+```
 
-## 📱 Responsive Design
+Open `http://localhost:4173/login-signup.html`.
 
-| Device | Support |
-|--------|---------|
-| Desktop | ✅ Full Experience |
-| Tablet | ✅ Optimized |
-| Mobile | ✅ Touch-Friendly |
-| Laptop | ✅ Best Experience |
+## Future Supabase Migration
 
----
+The app can later be migrated to Supabase for real-time cross-device synchronization:
 
-## ⚡ Performance
-
-- ⚡ **Instant Feedback** - Actions happen immediately
-- 🚀 **Fast Loading** - Page loads in seconds
-- 💾 **Optimized** - Minimal file size
-- 🔄 **Smooth Updates** - No page refresh needed
-- 📊 **Efficient** - Uses minimal resources
-
----
-
-## 🐛 Troubleshooting
-
-### Can't see tasks after login?
-- Refresh the page (F5 or Cmd+R)
-- Clear browser cache
-- Check if you're logged in correctly
-
-### Tasks disappeared?
-- Log out and log back in
-- Check if you deleted them by mistake
-- Contact support if issue persists
-
-### Button not working?
-- Try refreshing the page
-- Clear browser cache
-- Check browser console (F12) for errors
-
-### Password reset not working?
-- Check spam folder for reset email
-- Make sure you entered correct email
-- Wait a few minutes and try again
-
----
-
-## 📞 Support
-
-### Need Help?
-- 📧 Email: support@yoursite.com
-- 💬 Discord: [Join our community]()
-- 🐛 GitHub Issues: [Report a bug](https://github.com/biggerskill4/todo-list/issues)
-- 📖 Documentation: Check the wiki
-
-### FAQ
-
-**Q: Can I use on multiple devices?**
-A: Yes! Log in from anywhere and access your tasks.
-
-**Q: Is my data safe?**
-A: Yes! All data is encrypted and private.
-
-**Q: Can I export my tasks?**
-A: Feature coming soon!
-
-**Q: Will my data be deleted?**
-A: No, your data is stored safely. Only deletes if you request it.
-
----
-
-## 🎯 Roadmap
-
-### Coming Soon 🚀
-- [ ] Task categories
-- [ ] Due dates & reminders
-- [ ] Priority levels
-- [ ] Dark mode
-- [ ] Export to PDF
-- [ ] Mobile app
-- [ ] Task sharing
-- [ ] Search functionality
-- [ ] Recurring tasks
-- [ ] Task notifications
-
----
-
-## 🎨 Screenshots
-
-### Login Page
-Clean, simple authentication with email and password.
-
-### Task List
-Beautiful list view with all your tasks organized.
-
-### Task Actions
-Easy-to-use buttons for every action (edit, complete, delete).
-
-### Mobile View
-Perfectly responsive on all device sizes.
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License** - you're free to use, modify, and distribute.
-
-See the [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💻 Creator
-
-**Subhan Ahmed**
-- GitHub: [@biggerskill4](https://github.com/biggerskill4)
-- Portfolio: [subhanstack.vercel.app](https://subhanstack.vercel.app)
-- Email: your-email@example.com
-
----
-
-## 🙏 Thank You
-
-Thanks for using our To Do List app! We appreciate your support.
-
-⭐ **Star this project if you like it!**
-
----
-
-## 📊 Project Stats
-
-- **Users**: Growing daily
-- **Tasks Created**: Millions
-- **Uptime**: 99.9%
-- **Response Time**: < 100ms
-- **Code Size**: Lightweight
-
----
-
-## 🎯 Our Mission
-
-To help people stay organized and productive with a simple, beautiful task management tool that just works.
-
----
-
-## 🔗 Quick Links
-
-- [Main App](https://your-app-url.com)
-- [GitHub Repository](https://github.com/YOUR_USERNAME/todo-list)
-- [Report Issues](https://github.com/YOUR_USERNAME/todo-list/issues)
-- [Feature Requests](https://github.com/YOUR_USERNAME/todo-list/discussions)
-- [Documentation](https://docs.yoursite.com)
-
----
-
-## 💬 Feedback
-
-Have suggestions? We'd love to hear from you!
-
-- Open an issue on GitHub
-- Email us your ideas
-- Join our Discord community
-- Tweet @yourhandle
-
----
-
-**Made with ❤️ for productivity lovers**
-
-Last updated: 2024 | Version 1.0.0
+- Store profiles and tasks in Supabase tables
+- Use Supabase Authentication
+- Subscribe to task changes with Postgres Realtime
+- Add Row-Level Security policies
+- Export/import local data during migration

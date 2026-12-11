@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Signup</title>
+    <title>Choose Your Profile</title>
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="shortcut icon" href="./Images/favicon.ico" type="image/x-icon">
 
@@ -17,37 +17,20 @@
 
     <div class="account flex">
         <div class="row flex">
-            <div class="main_tabs tabsJs">
-                <h2 class="loginHeading">Login</h2>
-                <h2 class="signUpHeading">Signup</h2>
-                <div class="tabs flex">
-                    <a href="#" class="loginBtn tabBtn">Login</a>
-                    <a href="#" class="signUpBtn tabBtn active">Signup</a>
-                </div>
+            <div class="main_tabs">
+                <h2>To Do Lists</h2>
             </div>
-            <form class="accountForm flex" name="loginForm">
-                <input type="email" placeholder="Your email" id="loginEmailAddress">
-                <div class="password">
-                    <input type="password" placeholder="Your password" id="loginPswd">
-                    <a href="#"><ion-icon name="eye-off-outline"></ion-icon></a>
-                </div>
-                <button type="submit" class="cta_btn">Login</button>
-                <a href="./reset-password.html" class="resetPswd">Forgot Password</a>
+
+            <form class="accountForm flex" name="profileForm">
+                <input type="text" placeholder="Full name" id="profileName" autocomplete="name" required>
+                <input type="text" placeholder="Username" id="profileUsername" autocomplete="username" maxlength="30" required>
+                <button type="submit" class="cta_btn">Create & Open</button>
             </form>
 
-            <form class="accountForm flex" name="signUpForm">
-                <input type="text" placeholder="Full name" id="username">
-                <input type="email" placeholder="Type email" id="signUpEmailAddress">
-                <div class="password">
-                    <input type="password" placeholder="Type password" id="signUpPswd">
-                    <a href="#"><ion-icon name="eye-off-outline"></ion-icon></a>
-                </div>
-                <div class="password">
-                    <input type="password" placeholder="Confirm password" id="signUpConfirmPswd">
-                    <a href="#"><ion-icon name="eye-off-outline"></ion-icon></a>
-                </div>
-                <button type="submit" class="cta_btn">Signup</button>
-            </form>
+            <div class="profileListSection">
+                <h3>Saved profiles</h3>
+                <div class="profileList" aria-live="polite"></div>
+            </div>
             <div class="copyright">
                 <p>Designed & Developed by <span>"<a href="https://github.com/biggerskill4/" target="_blank">Subhan Ahmed</a>"</span></p>
             </div>
